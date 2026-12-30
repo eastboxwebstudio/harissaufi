@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONTACT, pathFor } from '../config';
+
+const lang = 'ms' as const;
+---
+
+<BaseLayout
+  lang={lang}
+  route="home"
+  title="Halaman tidak dijumpai | Haris Saufi & Partners"
+  description="Halaman yang anda cari tidak tersedia. Kembali ke laman utama Haris Saufi & Partners."
+  noindex={true}
+>
+  <section class="notfound">
+    <div class="estate__pattern" aria-hidden="true"></div>
+    <div class="container" style="position:relative;z-index:1">
+      <p class="notfound__code" aria-hidden="true">404</p>
+      <h1>Halaman Tidak Dijumpai</h1>
+      <p>
+        Halaman yang anda cari mungkin telah dipindahkan atau tidak lagi tersedia. Anda boleh kembali ke
+        laman utama atau terus memohon konsultasi.
+      </p>
+      <div class="notfound__actions">
+        <a class="btn btn--gold" href={pathFor(lang, 'home')}>Kembali ke Laman Utama</a>
+        <a class="btn btn--light" href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer">
+          Dapatkan Konsultasi
+        </a>
+      </div>
+      <p style="margin-top:2.5rem;font-size:.78rem;letter-spacing:.06em">
+        <a href={pathFor('en', 'home')} style="color:var(--gold-light);text-decoration:none">
+          This page is also available in English →
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

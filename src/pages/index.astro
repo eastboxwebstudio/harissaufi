@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProfileSection from '../components/ProfileSection.astro';
+import ServicesIndex from '../components/ServicesIndex.astro';
+import EstateHighlight from '../components/EstateHighlight.astro';
+import WhySection from '../components/WhySection.astro';
+import CoverageSection from '../components/CoverageSection.astro';
+import ProcessSection from '../components/ProcessSection.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { CONTACT, pathFor } from '../config';
+import { breadcrumbSchema } from '../lib/schema';
+
+const lang = 'ms' as const;
+const title = 'Haris Saufi & Partners | Peguam Syarie Perak';
+const description =
+  'Haris Saufi & Partners menyediakan khidmat nasihat guaman Syarie berkaitan perkahwinan, perceraian, nafkah, hak jagaan, faraid, hibah dan wasiat.';
+
+const schemas = [
+  breadcrumbSchema([{ name: 'Laman Utama', path: pathFor('ms', 'home') }]),
+];
+---
+
+<BaseLayout lang={lang} route="home" title={title} description={description} schemas={schemas}>
+  <!-- 4.1 Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">Peguam Syarie · Sungai Siput, Perak</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="line">Panduan Guaman Syarie,</span>
+          <span class="line">Demi <em class="serif-i">Kesejahteraan</em></span>
+          <span class="line">Anda dan Keluarga.</span>
+        </h1>
+        <p class="hero__lede">
+          Haris Saufi &amp; Partners menyediakan khidmat nasihat guaman dan pandangan undang-undang
+          berkaitan hal ehwal orang Islam, merangkumi isu kekeluargaan, perkahwinan, perceraian dan
+          perancangan harta.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer">
+            Dapatkan Konsultasi
+            <span class="btn__arrow" aria-hidden="true">→</span>
+            <span class="visually-hidden">(buka dalam tab baharu)</span>
+          </a>
+          <a class="link-arrow" href={pathFor(lang, 'about')}>
+            Kenali Firma Kami <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero__media">
+        <img
+          src="/images/portrait/saufi-nasir-760.webp"
+          srcset="/images/portrait/saufi-nasir-560.webp 560w, /images/portrait/saufi-nasir-760.webp 760w, /images/portrait/saufi-nasir-1100.webp 1100w"
+          sizes="(max-width: 1024px) 100vw, 48vw"
+          alt="Saufi Nasir, Peguam Syarie di Haris Saufi & Partners, sedang meneliti dokumen di meja peguam"
+          width="760"
+          height="950"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <figcaption class="hero__caption">
+          <span class="hero__caption-name">Saufi Nasir</span>
+          <span class="hero__caption-role">Peguam Syarie</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="container">
+      <dl class="hero__meta">
+        <div>
+          <dt>Pejabat</dt>
+          <dd>A-4, Arked MARA, Jalan Besar, 31100 Sungai Siput Utara, Perak</dd>
+        </div>
+        <div>
+          <dt>Waktu Operasi</dt>
+          <dd>Jumaat: 9:00 pagi – 6:00 petang<br />Hari lain: hubungi untuk temujanji</dd>
+        </div>
+        <div>
+          <dt>Konsultasi</dt>
+          <dd>Melalui borang rasmi Google Forms</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 4.2 Introduction -->
+  <section class="section section--ivory" aria-labelledby="intro-title">
+    <div class="container">
+      <div class="intro">
+        <div class="intro__aside" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">01</span> Pendahuluan</p>
+          <img
+            src="/images/brand/mark-navy.png"
+            alt=""
+            width="256"
+          height="199"
+            style="width:86px;height:auto;opacity:.22;margin-top:.5rem"
+            loading="lazy"
+            aria-hidden="true"
+          />
+          <p style="margin-top:1.5rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">
+            Sungai Siput Utara<br />Perak, Malaysia
+          </p>
+        </div>
+
+        <div class="intro__body" data-reveal>
+          <h2 id="intro-title">Khidmat Nasihat Guaman Syarie</h2>
+          <div class="intro__text">
+            <p>
+              Setiap isu kekeluargaan dan undang-undang mempunyai keadaan serta keperluan tersendiri.
+              Haris Saufi &amp; Partners menyediakan ruang konsultasi untuk membantu individu memahami
+              isu yang dihadapi melalui nasihat guaman dan pandangan undang-undang secara dokumentasi.
+            </p>
+            <p>
+              Pendekatan kami bermula dengan mendengar. Sesi konsultasi memberi ruang kepada anda untuk
+              menerangkan keadaan yang dihadapi, manakala fakta dan dokumen berkaitan diteliti sebelum
+              sebarang pandangan undang-undang dikemukakan.
+            </p>
+          </div>
+          <div class="intro__actions">
+            <a class="btn btn--ghost" href={pathFor(lang, 'services')}>
+              Terokai Perkhidmatan Kami
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4.3 Principal lawyer -->
+  <ProfileSection lang={lang} image="wide" />
+
+  <!-- 4.4 Legal services -->
+  <section class="section section--ivory" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__num">03</span> Bidang Amalan</p>
+          <h2 id="services-title">Bidang Amalan Guaman</h2>
+        </div>
+        <p>
+          Ketahui kategori perkhidmatan guaman Syarie yang boleh dirujuk melalui sesi konsultasi.
+          Setiap kategori diterangkan dengan lebih lanjut di halaman perkhidmatan guaman.
+        </p>
+      </div>
+      <ServicesIndex lang={lang} />
+    </div>
+  </section>
+
+  <!-- 4.5 Islamic estate planning -->
+  <EstateHighlight lang={lang} />
+
+  <!-- 4.6 Why consult -->
+  <WhySection lang={lang} />
+
+  <!-- 4.7 Coverage -->
+  <CoverageSection lang={lang} />
+
+  <!-- 4.8 Process -->
+  <ProcessSection lang={lang} />
+
+  <!-- 4.9 Final CTA -->
+  <CtaBand
+    lang={lang}
+    titleHtml={'Setiap Keluarga Berhak Mendapatkan <em class="serif-i">Panduan Undang-Undang</em> Yang Jelas.'}
+    sub="Every Family Deserves Clear Legal Guidance."
+    body="Hubungi Haris Saufi & Partners untuk mendapatkan maklumat lanjut mengenai khidmat nasihat guaman Syarie dan perancangan harta Islam."
+    secondary="contact"
+  />
+</BaseLayout>

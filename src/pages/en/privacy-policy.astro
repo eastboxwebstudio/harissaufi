@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { CONTACT, pathFor } from '../../config';
+import { breadcrumbSchema, webPageSchema } from '../../lib/schema';
+import { DISCLAIMER } from '../../data/content';
+
+const lang = 'en' as const;
+const title = 'Privacy Notice | Haris Saufi & Partners';
+const description =
+  'Privacy notice of Haris Saufi & Partners: information collected through the Google Forms consultation form, the purpose of collection and how to contact the firm.';
+
+const path = pathFor(lang, 'privacy');
+const schemas = [
+  webPageSchema({ lang, path, name: title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: pathFor(lang, 'home') },
+    { name: 'Privacy Notice', path },
+  ]),
+];
+---
+
+<BaseLayout lang={lang} route="privacy" title={title} description={description} schemas={schemas}>
+  <PageHero
+    lang={lang}
+    eyebrow="Information"
+    titleHtml={'Privacy <em class="serif-i">Notice</em>'}
+    lede="How personal information is collected and used when you submit a consultation request."
+    crumbs={[
+      { label: 'Home', href: pathFor(lang, 'home') },
+      { label: 'Privacy Notice' },
+    ]}
+  />
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="notice" style="max-width:78ch;margin-bottom:clamp(2rem,4vw,3rem)">
+        <strong>Draft for the firm’s review.</strong> This notice is prepared as a draft based on the
+        information supplied by the firm. Its content requires review and approval by the firm before
+        publication as an official policy.
+      </div>
+
+      <div class="prose">
+        <h2>1. Introduction</h2>
+        <p>
+          This notice explains how Haris Saufi &amp; Partners (“the firm”) handles personal information
+          provided through its official consultation channel. It applies to information you submit when
+          requesting a consultation and while dealing with the firm in relation to that request.
+        </p>
+        <p>
+          This website itself does not collect personal information through custom forms, client
+          databases or account systems.
+        </p>
+
+        <h2>2. Information collected</h2>
+        <p>
+          Personal information is collected through the official consultation form hosted on Google
+          Forms. The form requests the following categories of information:
+        </p>
+        <ul>
+          <li>How you learned about the firm.</li>
+          <li>Preferred consultation availability.</li>
+          <li>The main legal issue and related legal issues.</li>
+          <li>Full name.</li>
+          <li>Identity card number.</li>
+          <li>Residential address.</li>
+          <li>Telephone number and email address.</li>
+          <li>Any additional comments you choose to provide.</li>
+        </ul>
+
+        <h2>3. Purpose of collection</h2>
+        <p>The information is used for the following purposes:</p>
+        <ul>
+          <li>To assess the consultation request and understand the issue raised.</li>
+          <li>To contact you about the request, the consultation fee and session arrangements.</li>
+          <li>To provide documented legal opinions following a session.</li>
+          <li>To maintain records relating to your request.</li>
+        </ul>
+
+        <h2>4. External form: Google Forms</h2>
+        <p>
+          The consultation form is hosted on the Google Forms platform. When you open and submit the
+          form, you are dealing with an external platform that is subject to Google’s own terms and
+          privacy notice. The link to the form opens in a new tab so that you know you are leaving the
+          firm’s website.
+        </p>
+        <p>
+          Responses submitted through the form are received by the firm for the purposes set out above.
+          The firm’s website does not store a copy of those responses.
+        </p>
+
+        <h2>5. Storage and security</h2>
+        <p>
+          The firm retains information received for the period necessary for the consultation and the
+          related professional records. Reasonable handling measures are taken to protect that
+          information.
+        </p>
+        <p>
+          This notice does not assert any certification, specific security standard or absolute
+          guarantee against unauthorised access. Please avoid sending sensitive case details by email or
+          general messaging, and bring the relevant documents to the consultation session.
+        </p>
+
+        <h2>6. Sharing of information</h2>
+        <p>
+          Personal information is not sold. Information may be disclosed only where necessary for a
+          matter you have requested, where required by law or professional regulation, or with your
+          consent.
+        </p>
+
+        <h2>7. Your rights</h2>
+        <p>
+          You may request information about the personal data held by the firm in relation to your
+          request, and ask for correction if that information is inaccurate. Requests may be made using
+          the contact details below.
+        </p>
+
+        <h2>8. Website and analytics</h2>
+        <p>
+          This website is built as a static site. It provides no custom forms, stores no client
+          information in a database and does not request identity card numbers or addresses through any
+          element of the site. Any analytics used, if present, relate only to aggregate usage data and
+          not to legal case details.
+        </p>
+
+        <h2>9. Amendments</h2>
+        <p>
+          This notice may be updated from time to time. The current version will be published on this
+          page.
+        </p>
+
+        <h2>10. Contact us</h2>
+        <p>Enquiries about this notice or your personal information may be directed to:</p>
+        <ul>
+          <li>Email: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+          <li>Telephone: {CONTACT.phones.map((p) => p.display).join(' / ')}</li>
+          <li>Address: {CONTACT.addressLines.join(', ')}</li>
+        </ul>
+
+        <h2>Disclaimer</h2>
+        <div class="notice">{DISCLAIMER[lang]}</div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

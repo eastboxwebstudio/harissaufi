@@ -1,0 +1,21 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Local tooling artefacts
+.workbuddy-ai/
+shots/
+debug-*.png
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Generated upload bundle (rebuild with npm run build)
+deploy/

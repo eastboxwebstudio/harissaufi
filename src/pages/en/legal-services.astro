@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ConsultCta from '../../components/ConsultCta.astro';
+import { CONTACT, pathFor } from '../../config';
+import { breadcrumbSchema, webPageSchema } from '../../lib/schema';
+import { SERVICES } from '../../data/services';
+import { DISCLAIMER } from '../../data/content';
+
+const lang = 'en' as const;
+const title = 'Legal Services | Haris Saufi & Partners, Syarie Counsel Perak';
+const description =
+  'Syariah legal service categories: marriage, maintenance, custody, divorce, property, compensation, Syariah offence mitigation and confirmation of religious status.';
+
+const path = pathFor(lang, 'services');
+const schemas = [
+  webPageSchema({ lang, path, name: title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: pathFor(lang, 'home') },
+    { name: 'Legal Services', path },
+  ]),
+];
+---
+
+<BaseLayout lang={lang} route="services" title={title} description={description} schemas={schemas}>
+  <PageHero
+    lang={lang}
+    eyebrow="Areas of Practice"
+    titleHtml={'Legal <em class="serif-i">Services</em>'}
+    lede="The categories of matter that may be referred to in a consultation with Haris Saufi & Partners."
+    crumbs={[
+      { label: 'Home', href: pathFor(lang, 'home') },
+      { label: 'Legal Services' },
+    ]}
+  />
+
+  <nav class="subnav" aria-label="Service categories">
+    <div class="container">
+      <ul>
+        {SERVICES.map((s) => <li><a href={`#${s.id}`}>{s.short[lang]}</a></li>)}
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div style="max-width:64ch;margin-bottom:clamp(2rem,4vw,3rem)">
+        <p style="color:var(--muted)">
+          The list below explains the scope of each category in general terms. What can be done in a
+          particular matter depends on the facts, the documents and the jurisdiction of the relevant
+          court.
+        </p>
+      </div>
+
+      {
+        SERVICES.map((s, index) => (
+          <>
+            {index === 5 && (
+              <span id="perkhidmatan-lain" style="display:block;height:0;scroll-margin-top:9rem" aria-hidden="true" />
+            )}
+            <article class="svc-section" id={s.id}>
+              <div class="svc-section__grid">
+                <div class="svc-section__head">
+                  <span class="svc-section__num">{s.num}</span>
+                  <h2>{s.title[lang]}</h2>
+                </div>
+                <div class="svc-section__body">
+                  <p>{s.intro[lang]}</p>
+                  <ul class="svc-items">
+                    {s.items.map((item) => <li>{item[lang]}</li>)}
+                  </ul>
+                  <div class="svc-section__cta">
+                    <a class="link-arrow" href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer">
+                      Discuss with us <span aria-hidden="true">→</span>
+                    </a>
+                    <span class="note">Consultation via the firm’s official form.</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </>
+        ))
+      }
+
+      <div class="notice" style="margin-top:clamp(2.5rem,4vw,3.5rem)">
+        <strong>Note:</strong> {DISCLAIMER[lang]}
+      </div>
+    </div>
+  </section>
+
+  <ConsultCta
+    lang={lang}
+    id="consult-cta"
+    titleHtml={'Need clarity on a particular <em class="serif-i">category</em>?'}
+    body="Submit your basic information through the official consultation form. The firm will contact you for further information and to arrange the session."
+  />
+</BaseLayout>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Assets and build output do not need to be crawled.
+Disallow: /_astro/
+
+Sitemap: https://harissaufipartners.com/sitemap.xml

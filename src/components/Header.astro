@@ -1,0 +1,149 @@
+---
+import { CONTACT, SITE, pathFor, type Lang, type RouteKey } from '../config';
+import { t } from '../i18n/ui';
+
+type Props = { lang: Lang; route: RouteKey };
+const { lang, route } = Astro.props;
+const c = t(lang);
+const other: Lang = lang === 'ms' ? 'en' : 'ms';
+
+const nav: { key: RouteKey; label: string }[] = [
+  { key: 'home', label: c.nav.home },
+  { key: 'about', label: c.nav.about },
+  { key: 'services', label: c.nav.services },
+  { key: 'estate', label: c.nav.estate },
+  { key: 'consultation', label: c.nav.consultation },
+  { key: 'contact', label: c.nav.contact },
+];
+
+const hoursText = c.header.hoursLabel;
+---
+
+<header class="site-header" id="siteHeader">
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        {
+          CONTACT.phones.map((p, i) => (
+            <>
+              {i > 0 && <span class="utility-sep" aria-hidden="true" />}
+              <a href={`tel:${p.tel}`}>{p.display}</a>
+            </>
+          ))
+        }
+        <span class="utility-sep" aria-hidden="true"></span>
+        <span class="utility-address">{CONTACT.addressLines[0]}, {CONTACT.locality}, {CONTACT.region}</span>
+      </div>
+      <div class="utility-right">
+        <span class="utility-hours">{hoursText}</span>
+        <div class="lang-switch" role="group" aria-label={c.common.language}>
+          <a href={pathFor('ms', route)} aria-current={lang === 'ms' ? 'true' : 'false'} hreflang="ms" lang="ms">BM</a>
+          <a href={pathFor('en', route)} aria-current={lang === 'en' ? 'true' : 'false'} hreflang="en" lang="en">EN</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <div class="container nav-inner">
+      <a class="brand" href={pathFor(lang, 'home')} aria-label={`${SITE.name} — ${c.nav.home}`}>
+        <img
+          class="brand__mark"
+          src="/images/brand/mark-navy.png"
+          alt=""
+          width="256"
+          height="199"
+          decoding="async"
+        />
+        <span class="brand__text">
+          <span class="brand__name">Haris Saufi</span>
+          <span class="brand__sub">&amp; Partners</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label={lang === 'ms' ? 'Navigasi utama' : 'Primary navigation'}>
+        <ul>
+          {
+            nav.map((item) => (
+              <li>
+                <a
+                  href={pathFor(lang, item.key)}
+                  aria-current={route === item.key ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a
+          class="btn btn--primary btn--sm"
+          href={CONTACT.formUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {c.cta.book}
+          <span class="btn__arrow" aria-hidden="true">→</span>
+          <span class="visually-hidden">{c.common.newTab}</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobileNav"
+          aria-label={c.common.openMenu}
+        >
+          <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav" data-mobile-nav data-open="false">
+    <div class="mobile-nav__top">
+      <a class="brand" href={pathFor(lang, 'home')}>
+        <img class="brand__mark" src="/images/brand/mark-navy.png" alt="" width="256" height="199" />
+        <span class="brand__text">
+          <span class="brand__name">Haris Saufi</span>
+          <span class="brand__sub">&amp; Partners</span>
+        </span>
+      </a>
+      <button class="mobile-nav__close" type="button" data-nav-close aria-label={c.common.close}>✕</button>
+    </div>
+
+    <nav aria-label={lang === 'ms' ? 'Navigasi mudah alih' : 'Mobile navigation'}>
+      <ul>
+        {
+          nav.map((item, i) => (
+            <li>
+              <a href={pathFor(lang, item.key)}>
+                {item.label}
+                <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="mobile-nav__foot">
+      <a class="btn btn--primary btn--block" href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer">
+        {c.cta.book}
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+      <p class="mobile-nav__contact">
+        <a href={`tel:${CONTACT.phones[0].tel}`}>{CONTACT.phones[0].display}</a><br />
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><br />
+        {CONTACT.addressLines.join(', ')}
+      </p>
+      <div class="lang-switch lang-switch--onlight">
+        <a href={pathFor('ms', route)} aria-current={lang === 'ms' ? 'true' : 'false'}>BM</a>
+        <a href={pathFor('en', route)} aria-current={lang === 'en' ? 'true' : 'false'}>EN</a>
+      </div>
+    </div>
+  </div>
+</header>

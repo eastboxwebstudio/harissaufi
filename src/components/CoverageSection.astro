@@ -1,0 +1,69 @@
+---
+import { CONTACT, pathFor, type Lang } from '../config';
+import { t } from '../i18n/ui';
+import { COVERAGE, COVERAGE_NOTE } from '../data/content';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const c = t(lang);
+---
+
+<section class="section section--white" aria-labelledby="coverage-title">
+  <div class="container">
+    <div class="coverage">
+      <div class="coverage__aside">
+        <p class="eyebrow">
+          <span class="eyebrow__num">06</span>
+          {lang === 'ms' ? 'Skop Konsultasi' : 'Consultation Coverage'}
+        </p>
+        <h2 id="coverage-title">
+          {
+            lang === 'ms' ? (
+              <>Konsultasi Guaman Merentas <em class="serif-i">Beberapa Lokasi</em> di Malaysia</>
+            ) : (
+              <>Legal Consultation Across <em class="serif-i">Multiple Locations</em> in Malaysia</>
+            )
+          }
+        </h2>
+        <p>
+          {
+            lang === 'ms'
+              ? 'Maklumat konsultasi yang disediakan oleh firma merangkumi lokasi berikut. Sesi konsultasi diatur mengikut kesesuaian urusan dan bidang kuasa yang berkenaan.'
+              : 'The consultation information provided by the firm covers the following locations. Sessions are arranged according to the matter and the applicable jurisdiction.'
+          }
+        </p>
+        <p style="margin-top:1.5rem">
+          <a class="link-arrow" href={pathFor(lang, 'contact')}>
+            {c.cta.contactUs} <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      </div>
+
+      <div>
+        <ul class="coverage-grid">
+          {
+            COVERAGE.map((place) => (
+              <li class="coverage-item">
+                <span class="coverage-item__dash" aria-hidden="true"></span>
+                <span class="coverage-item__name">{place[lang]}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="coverage__note">{COVERAGE_NOTE[lang]}</p>
+        <p class="coverage__note" style="font-style:normal;margin-top:.75rem">
+          {
+            lang === 'ms'
+              ? 'Pejabat firma terletak di Sungai Siput Utara, Perak. Tiada cawangan lain diumumkan di laman web ini.'
+              : 'The firm’s office is located in Sungai Siput Utara, Perak. No other branches are announced on this website.'
+          }
+        </p>
+        <p style="margin-top:1.5rem;font-size:.8rem">
+          <a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer" class="link-arrow">
+            {c.common.maps} <span aria-hidden="true">↗</span>
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,107 @@
+---
+import { LAWYER, pathFor, type Lang } from '../config';
+import { t } from '../i18n/ui';
+
+type Props = {
+  lang: Lang;
+  image?: 'wide' | 'portrait';
+  showPending?: boolean;
+  cta?: 'about' | 'contact' | 'services';
+};
+const { lang, image = 'wide', showPending = true, cta = 'about' } = Astro.props;
+const c = t(lang);
+
+const src =
+  image === 'portrait' ? '/images/portrait/saufi-nasir-760.webp' : '/images/portrait/saufi-nasir-wide-1080.webp';
+const srcset =
+  image === 'portrait'
+    ? '/images/portrait/saufi-nasir-560.webp 560w, /images/portrait/saufi-nasir-760.webp 760w, /images/portrait/saufi-nasir-1100.webp 1100w'
+    : '/images/portrait/saufi-nasir-wide-720.webp 720w, /images/portrait/saufi-nasir-wide-1080.webp 1080w, /images/portrait/saufi-nasir-wide-1400.webp 1400w';
+
+const alt =
+  lang === 'ms'
+    ? 'Saufi Nasir, Peguam Syarie di Haris Saufi & Partners, sedang meneliti dokumen di meja peguam'
+    : 'Saufi Nasir, Peguam Syarie at Haris Saufi & Partners, reviewing documents at counsel’s table';
+---
+
+<section class="section section--white" aria-labelledby="profile-name">
+  <div class="container">
+    <div class="profile" data-reveal>
+      <figure class:list={['profile__figure', image === 'portrait' && 'profile__figure--portrait']}>
+        <img
+          src={src}
+          srcset={srcset}
+          sizes="(max-width: 1024px) 92vw, 46vw"
+          alt={alt}
+          width={image === 'portrait' ? 760 : 1080}
+          height={image === 'portrait' ? 950 : 720}
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
+      <div class="profile__body">
+        <p class="eyebrow">
+          <span class="eyebrow__num">02</span>
+          {lang === 'ms' ? 'Peguam Syarie' : 'Syarie Counsel'}
+        </p>
+        <h2 class="profile__name" id="profile-name">{LAWYER.name}</h2>
+        <p class="profile__role">
+          <span>{LAWYER.designation[lang]}</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="firm">{LAWYER.firm}</span>
+        </p>
+
+        <div class="profile__bio">
+          {
+            lang === 'ms' ? (
+              <>
+                <p>
+                  Saufi Nasir merupakan Peguam Syarie di Haris Saufi &amp; Partners. Firma ini menyediakan
+                  khidmat nasihat guaman dan pandangan undang-undang berkaitan hal ehwal orang Islam,
+                  termasuk isu kekeluargaan serta perancangan harta.
+                </p>
+                <p>
+                  Sesi konsultasi disusun supaya isu yang dibawa dapat difahami dengan jelas sebelum
+                  sebarang pandangan undang-undang dikemukakan. Pandangan tersebut disediakan secara
+                  dokumentasi untuk rujukan anda.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  Saufi Nasir is a Peguam Syarie (Syarie Counsel) at Haris Saufi &amp; Partners. The firm
+                  provides legal consultation and legal opinions on matters concerning Muslims, including
+                  family issues and estate planning.
+                </p>
+                <p>
+                  Consultation sessions are arranged so that the issue at hand is clearly understood before
+                  any legal view is put forward. That view is provided in documented form for your
+                  reference.
+                </p>
+              </>
+            )
+          }
+        </div>
+
+        {
+          showPending && (
+            <p class="profile__pending">
+              <strong>{lang === 'ms' ? 'Maklumat profesional' : 'Professional details'}</strong>
+              {lang === 'ms'
+                ? 'Kelayakan akademik, pengalaman dan keahlian profesional akan dipaparkan setelah disahkan oleh pihak firma.'
+                : 'Academic qualifications, experience and professional memberships will be published once verified by the firm.'}
+            </p>
+          )
+        }
+
+        <div class="profile__actions">
+          <a class="link-arrow" href={pathFor(lang, cta)}>
+            {cta === 'about' ? c.cta.aboutUs : cta === 'contact' ? c.cta.contactUs : c.cta.exploreServices}
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

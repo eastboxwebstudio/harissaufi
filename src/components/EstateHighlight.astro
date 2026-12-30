@@ -1,0 +1,77 @@
+---
+import { CONTACT, pathFor, type Lang } from '../config';
+import { t } from '../i18n/ui';
+import { ESTATE_TOPICS } from '../data/content';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const c = t(lang);
+const estateHref = pathFor(lang, 'estate');
+const topics = ESTATE_TOPICS.slice(0, 4);
+---
+
+<section class="section section--dark estate" aria-labelledby="estate-title">
+  <div class="estate__pattern" aria-hidden="true"></div>
+  <div class="container estate__inner">
+    <div class="estate__head">
+      <div>
+        <p class="eyebrow">
+          <span class="eyebrow__num">04</span> {lang === 'ms' ? 'Perancangan Harta Islam' : 'Islamic Estate Planning'}
+        </p>
+        <h2 class="estate__title" id="estate-title" data-reveal>
+          {
+            lang === 'ms' ? (
+              <>Perancangan Harta Islam Untuk <em class="serif-i">Masa Depan</em> Keluarga.</>
+            ) : (
+              <>Plan Today. Protect Your <em class="serif-i">Family’s</em> Future.</>
+            )
+          }
+        </h2>
+      </div>
+      <div class="estate__aside">
+        <p data-reveal>
+          {
+            lang === 'ms'
+              ? 'Perancangan harta yang teratur dapat membantu keluarga memahami hak, tanggungjawab serta urusan pewarisan dengan lebih jelas.'
+              : 'A well-organised estate plan helps a family understand its rights, responsibilities and the inheritance process with greater clarity.'
+          }
+        </p>
+      </div>
+    </div>
+
+    <div class="estate-grid">
+      {
+        topics.map((topic) => (
+          <article class="estate-topic" data-reveal>
+            <span class="estate-topic__num">{topic.numeral}</span>
+            <h3>{topic.title[lang]}</h3>
+            <p>{topic.short[lang]}</p>
+            <a href={`${estateHref}#${topic.id}`}>
+              {c.cta.readMore} <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="estate__foot">
+      <p class="estate__note">
+        {
+          lang === 'ms'
+            ? 'Penerangan di atas bersifat umum. Kedudukan sebenar setiap kes bergantung kepada fakta, dokumen dan keadaan keluarga berkenaan.'
+            : 'The explanations above are general in nature. The position in any case depends on the facts, documents and circumstances of the family concerned.'
+        }
+      </p>
+      <div class="estate__foot-actions">
+        <a class="link-arrow" href={estateHref}>
+          {lang === 'ms' ? 'Memahami Perancangan Harta' : 'Understanding Estate Planning'}
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn--gold" href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer">
+          {lang === 'ms' ? 'Dapatkan Nasihat Perancangan Harta' : 'Request Estate Planning Advice'}
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

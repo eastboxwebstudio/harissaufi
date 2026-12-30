@@ -1,0 +1,44 @@
+---
+import { CONTACT, pathFor, type Lang } from '../config';
+import { t } from '../i18n/ui';
+
+type Props = {
+  lang: Lang;
+  titleHtml: string;
+  sub?: string;
+  body?: string;
+  secondary?: 'contact' | 'services' | 'estate' | 'about' | 'consultation';
+};
+
+const { lang, titleHtml, sub, body, secondary = 'contact' } = Astro.props;
+const c = t(lang);
+
+const secondaryMap = {
+  contact: { label: c.cta.contactUs, href: pathFor(lang, 'contact') },
+  services: { label: c.cta.exploreServices, href: pathFor(lang, 'services') },
+  estate: { label: c.nav.estate, href: pathFor(lang, 'estate') },
+  about: { label: c.cta.knowFirm, href: pathFor(lang, 'about') },
+  consultation: { label: c.nav.consultation, href: pathFor(lang, 'consultation') },
+};
+const sec = secondaryMap[secondary];
+---
+
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="cta-band__pattern" aria-hidden="true"></div>
+  <div class="container cta-band__inner">
+    <p class="eyebrow" style="justify-content:center">
+      {lang === 'ms' ? 'Langkah Seterusnya' : 'Next Step'}
+    </p>
+    <h2 id="cta-title" set:html={titleHtml} />
+    {sub && <p class="cta-band__sub">{sub}</p>}
+    {body && <p class="cta-band__body">{body}</p>}
+    <div class="cta-band__actions">
+      <a class="btn btn--gold" href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer">
+        {c.cta.bookLong}
+        <span class="btn__arrow" aria-hidden="true">→</span>
+        <span class="visually-hidden">{c.common.newTab}</span>
+      </a>
+      <a class="btn btn--light" href={sec.href}>{sec.label}</a>
+    </div>
+  </div>
+</section>

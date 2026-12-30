@@ -1,0 +1,194 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/playfair-display/wght.css';
+import '@fontsource-variable/playfair-display/wght-italic.css';
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FloatingActions from '../components/FloatingActions.astro';
+import { LANGUAGES } from '../i18n/ui';
+import { absoluteUrl, pathFor, type Lang, type RouteKey } from '../config';
+import { legalServiceSchema, personSchema, websiteSchema, type Crumb } from '../lib/schema';
+
+type Props = {
+  lang: Lang;
+  route: RouteKey;
+  title: string;
+  description: string;
+  /** Extra JSON-LD nodes appended to the @graph. */
+  schemas?: Record<string, unknown>[];
+  ogImage?: string;
+  noindex?: boolean;
+  crumbs?: Crumb[];
+};
+
+const {
+  lang,
+  route,
+  title,
+  description,
+  schemas = [],
+  ogImage = '/images/og-default.jpg',
+  noindex = false,
+  crumbs,
+} = Astro.props;
+
+const currentPath = pathFor(lang, route);
+const canonical = absoluteUrl(currentPath);
+const altLang: Lang = lang === 'ms' ? 'en' : 'ms';
+const altPath = pathFor(altLang, route);
+
+const graph = [
+  websiteSchema(lang),
+  legalServiceSchema(lang),
+  personSchema(),
+  ...schemas,
+];
+
+const ogLocale = lang === 'ms' ? 'ms_MY' : 'en_MY';
+const ogLocaleAlt = lang === 'ms' ? 'en_MY' : 'ms_MY';
+void crumbs;
+---
+
+<!doctype html>
+<html lang={LANGUAGES[lang].htmlLang} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <link rel="alternate" hreflang="ms-MY" href={absoluteUrl(pathFor('ms', route))} />
+    <link rel="alternate" hreflang="en-MY" href={absoluteUrl(pathFor('en', route))} />
+    <link rel="alternate" hreflang="x-default" href={absoluteUrl(pathFor('ms', route))} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Haris Saufi & Partners" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absoluteUrl(ogImage)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteUrl(ogImage)} />
+
+    <meta name="theme-color" content="#0D1928" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/favicon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+      document.documentElement.classList.add('js');
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{lang === 'ms' ? 'Langkau ke kandungan utama' : 'Skip to main content'}</a>
+    <Header lang={lang} route={route} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <FloatingActions lang={lang} />
+    <script>
+      const header = document.getElementById('siteHeader');
+      const topBtn = document.querySelector<HTMLElement>('[data-back-to-top]');
+      let ticking = false;
+
+      const onScroll = () => {
+        const y = window.scrollY;
+        if (header) header.classList.toggle('is-scrolled', y > 20);
+        if (topBtn) topBtn.classList.toggle('is-visible', y > 700);
+        ticking = false;
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(onScroll);
+          }
+        },
+        { passive: true }
+      );
+      onScroll();
+
+      topBtn?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* Mobile navigation */
+      const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+      const panel = document.querySelector<HTMLElement>('[data-mobile-nav]');
+      const closeBtn = document.querySelector<HTMLButtonElement>('[data-nav-close]');
+
+      const setNav = (open: boolean) => {
+        if (!toggle || !panel) return;
+        toggle.setAttribute('aria-expanded', String(open));
+        panel.dataset.open = String(open);
+        panel.inert = !open;
+        document.body.style.overflow = open ? 'hidden' : '';
+        if (open) {
+          closeBtn?.focus();
+        } else {
+          toggle.focus();
+        }
+      };
+
+      if (panel) panel.inert = true;
+
+      toggle?.addEventListener('click', () => setNav(toggle.getAttribute('aria-expanded') !== 'true'));
+      closeBtn?.addEventListener('click', () => setNav(false));
+      panel?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setNav(false)));
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && panel?.dataset.open === 'true') setNav(false);
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 1024 && panel?.dataset.open === 'true') {
+          panel.dataset.open = 'false';
+          toggle?.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        }
+      });
+
+      /* Subtle reveal — content stays visible if this script never runs. */
+      const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        );
+        items.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

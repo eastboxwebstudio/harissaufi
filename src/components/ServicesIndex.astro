@@ -1,0 +1,63 @@
+---
+import { pathFor, type Lang } from '../config';
+import { t } from '../i18n/ui';
+import { OTHER_SERVICES, SERVICES } from '../data/services';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const c = t(lang);
+const servicesHref = pathFor(lang, 'services');
+
+const groups = [
+  ...SERVICES.slice(0, 5).map((s) => ({
+    id: s.id,
+    num: s.num,
+    title: s.title[lang],
+    summary: s.summary[lang],
+    items: s.items.map((i) => (lang === 'ms' ? i.ms : i.en.split(' (')[0])),
+  })),
+  {
+    id: OTHER_SERVICES.id,
+    num: OTHER_SERVICES.num,
+    title: OTHER_SERVICES.title[lang],
+    summary: OTHER_SERVICES.summary[lang],
+    items: OTHER_SERVICES.items.map((i) => (lang === 'ms' ? i.ms : i.en.split(' (')[0])),
+  },
+];
+---
+
+<div class="svc-list">
+  {
+    groups.map((group) => (
+      <a class="svc-row" href={`${servicesHref}#${group.id}`}>
+        <span class="svc-row__num" aria-hidden="true">{group.num}</span>
+        <span class="svc-row__title">{group.title}</span>
+        <span class="svc-row__summary">
+          {group.summary}
+          <span class="svc-row__items">
+            {group.items.map((item, i) => (
+              <span class="tag">
+                {item}
+                {i < group.items.length - 1 && <span class="sep" aria-hidden="true">/</span>}
+              </span>
+            ))}
+          </span>
+        </span>
+        <span class="svc-row__arrow" aria-hidden="true">→</span>
+      </a>
+    ))
+  }
+</div>
+
+<div class="svc-foot">
+  <p>
+    {
+      lang === 'ms'
+        ? 'Setiap kategori dihubungkan dengan penerangan penuh serta pilihan konsultasi di halaman perkhidmatan guaman.'
+        : 'Each category links to a full explanation and consultation options on the legal services page.'
+    }
+  </p>
+  <a class="link-arrow" href={servicesHref}>
+    {c.cta.viewAllServices} <span aria-hidden="true">→</span>
+  </a>
+</div>

@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ConsultCta from '../components/ConsultCta.astro';
+import { CONTACT, pathFor } from '../config';
+import { breadcrumbSchema, webPageSchema } from '../lib/schema';
+import { SERVICES } from '../data/services';
+import { DISCLAIMER } from '../data/content';
+
+const lang = 'ms' as const;
+const title = 'Perkhidmatan Guaman Syarie | Haris Saufi & Partners Perak';
+const description =
+  'Kategori perkhidmatan guaman Syarie: perkahwinan, nafkah, hak jagaan, perceraian, harta, gantirugi, mitigasi kesalahan Syariah dan pengesahan status agama.';
+
+const path = pathFor(lang, 'services');
+const schemas = [
+  webPageSchema({ lang, path, name: title, description }),
+  breadcrumbSchema([
+    { name: 'Laman Utama', path: pathFor(lang, 'home') },
+    { name: 'Perkhidmatan Guaman', path },
+  ]),
+];
+---
+
+<BaseLayout lang={lang} route="services" title={title} description={description} schemas={schemas}>
+  <PageHero
+    lang={lang}
+    eyebrow="Bidang Amalan"
+    titleHtml={'Perkhidmatan <em class="serif-i">Guaman Syarie</em>'}
+    lede="Kategori perkara yang boleh dirujuk melalui sesi konsultasi bersama Haris Saufi & Partners."
+    crumbs={[
+      { label: 'Laman Utama', href: pathFor(lang, 'home') },
+      { label: 'Perkhidmatan Guaman' },
+    ]}
+  />
+
+  <nav class="subnav" aria-label="Kategori perkhidmatan">
+    <div class="container">
+      <ul>
+        {SERVICES.map((s) => <li><a href={`#${s.id}`}>{s.short[lang]}</a></li>)}
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div style="max-width:64ch;margin-bottom:clamp(2rem,4vw,3rem)">
+        <p style="color:var(--muted)">
+          Senarai di bawah menerangkan skop setiap kategori secara umum. Perkara yang boleh diambil
+          tindakan bergantung kepada fakta, dokumen dan bidang kuasa mahkamah yang berkenaan.
+        </p>
+      </div>
+
+      {
+        SERVICES.map((s, index) => (
+          <>
+            {index === 5 && (
+              <span id="perkhidmatan-lain" style="display:block;height:0;scroll-margin-top:9rem" aria-hidden="true" />
+            )}
+            <article class="svc-section" id={s.id}>
+              <div class="svc-section__grid">
+                <div class="svc-section__head">
+                  <span class="svc-section__num">{s.num}</span>
+                  <h2>{s.title[lang]}</h2>
+                </div>
+                <div class="svc-section__body">
+                  <p>{s.intro[lang]}</p>
+                  <ul class="svc-items">
+                    {s.items.map((item) => <li>{item[lang]}</li>)}
+                  </ul>
+                  <div class="svc-section__cta">
+                    <a class="link-arrow" href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer">
+                      Bincang dengan kami <span aria-hidden="true">→</span>
+                    </a>
+                    <span class="note">Konsultasi melalui borang rasmi firma.</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </>
+        ))
+      }
+
+      <div class="notice" style="margin-top:clamp(2.5rem,4vw,3.5rem)">
+        <strong>Nota:</strong> {DISCLAIMER[lang]}
+      </div>
+    </div>
+  </section>
+
+  <ConsultCta
+    lang={lang}
+    id="consult-cta"
+    titleHtml={'Perlukan penjelasan mengenai <em class="serif-i">kategori</em> tertentu?'}
+    body="Serahkan maklumat asas melalui borang konsultasi rasmi. Pihak firma akan menghubungi anda untuk maklumat lanjut serta penetapan sesi."
+  />
+</BaseLayout>

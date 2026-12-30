@@ -1,0 +1,65 @@
+---
+import { CONTACT, type Lang } from '../config';
+import { t } from '../i18n/ui';
+import { PROCESS_STEPS } from '../data/content';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const c = t(lang);
+---
+
+<section class="section section--ivory" aria-labelledby="process-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">
+          <span class="eyebrow__num">07</span>
+          {lang === 'ms' ? 'Proses Konsultasi' : 'Consultation Process'}
+        </p>
+        <h2 id="process-title">
+          {
+            lang === 'ms' ? (
+              <>Bagaimana Untuk <em class="serif-i">Memulakan</em> Konsultasi</>
+            ) : (
+              <>How to <em class="serif-i">Start</em> Your Consultation</>
+            )
+          }
+        </h2>
+      </div>
+      <p>
+        {
+          lang === 'ms'
+            ? 'Semua permohonan konsultasi diproses melalui borang rasmi firma. Tiada maklumat peribadi dikumpul melalui laman web ini.'
+            : 'All consultation requests are processed through the firm’s official form. No personal information is collected through this website.'
+        }
+      </p>
+    </div>
+
+    <div class="process">
+      {
+        PROCESS_STEPS.map((step) => (
+          <div class="step" data-reveal>
+            <span class="step__num" aria-hidden="true">{step.num}</span>
+            <h3>{step.title[lang]}</h3>
+            <p>{step.body[lang]}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="process__foot">
+      <a class="btn btn--primary" href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer">
+        {c.cta.startConsultation}
+        <span class="btn__arrow" aria-hidden="true">→</span>
+        <span class="visually-hidden">{c.common.newTab}</span>
+      </a>
+      <p>
+        {
+          lang === 'ms'
+            ? 'Butiran fi konsultasi dan kaedah bayaran dinyatakan dalam proses permohonan. Firma tidak menyatakan jumlah fi di laman web ini.'
+            : 'Consultation fee details and payment methods are set out within the application process. The firm does not state fee amounts on this website.'
+        }
+      </p>
+    </div>
+  </div>
+</section>

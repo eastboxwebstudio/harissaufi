@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProfileSection from '../../components/ProfileSection.astro';
+import CoverageSection from '../../components/CoverageSection.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { CONTACT, pathFor } from '../../config';
+import { breadcrumbSchema, webPageSchema } from '../../lib/schema';
+import { SERVICES } from '../../data/services';
+import { ESTATE_TOPICS } from '../../data/content';
+
+const lang = 'en' as const;
+const title = 'About Us | Haris Saufi & Partners, Syarie Counsel Perak';
+const description =
+  'Haris Saufi & Partners provides Syariah legal consultation and legal opinions on matters concerning Muslims, including family issues and estate planning.';
+
+const path = pathFor(lang, 'about');
+const schemas = [
+  webPageSchema({ lang, path, name: title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: pathFor(lang, 'home') },
+    { name: 'About Us', path },
+  ]),
+];
+---
+
+<BaseLayout lang={lang} route="about" title={title} description={description} schemas={schemas}>
+  <PageHero
+    lang={lang}
+    eyebrow="About Us"
+    titleHtml={'About <em class="serif-i">Haris Saufi</em> &amp; Partners'}
+    lede="A firm providing Syariah legal consultation and legal opinions on matters concerning Muslims."
+    crumbs={[
+      { label: 'Home', href: pathFor(lang, 'home') },
+      { label: 'About Us' },
+    ]}
+  />
+
+  <section class="section section--ivory" aria-labelledby="firm-title">
+    <div class="container">
+      <div class="about-grid">
+        <div data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">01</span> The Firm</p>
+          <h2 id="firm-title" style="max-width:20ch;margin-bottom:1.6rem">
+            Syariah Legal Consultation &amp; Islamic Estate Planning
+          </h2>
+          <div class="intro__text">
+            <p>
+              Haris Saufi &amp; Partners is a firm providing Syariah legal consultation and legal
+              opinions on matters concerning Muslims.
+            </p>
+            <p>
+              The scope of services that may be referred includes marriage, maintenance, custody,
+              divorce, property and inheritance planning.
+            </p>
+            <p>
+              The firm is based in Sungai Siput Utara, Perak, and receives consultation requests through
+              the official form provided. Each request is reviewed on the information submitted before a
+              session is arranged.
+            </p>
+          </div>
+          <div style="margin-top:2rem">
+            <a class="btn btn--ghost" href={pathFor(lang, 'services')}>
+              View Legal Services
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <aside data-reveal>
+          <p class="eyebrow" style="margin-bottom:1.25rem">Firm Information</p>
+          <dl class="facts">
+            <div><dt>Firm</dt><dd>Haris Saufi &amp; Partners</dd></div>
+            <div><dt>Category</dt><dd>Peguam Syarie / Syarie Counsel</dd></div>
+            <div><dt>Syarie Counsel</dt><dd>Saufi Nasir</dd></div>
+            <div><dt>Office</dt><dd>{CONTACT.addressLines.join(', ')}</dd></div>
+            <div><dt>Hours</dt><dd>Friday: 09:00 – 18:00<br />Other days: by appointment</dd></div>
+            <div><dt>Consultation</dt><dd>Official Google Form</dd></div>
+            <div><dt>Languages</dt><dd>Bahasa Melayu, English</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="pullquote" aria-label="Firm statement">
+    <div class="container">
+      <blockquote data-reveal>
+        Every family and legal matter carries its own circumstances and requirements.
+      </blockquote>
+      <cite>Haris Saufi &amp; Partners</cite>
+    </div>
+  </section>
+
+  <ProfileSection lang={lang} image="portrait" showPending={true} cta="contact" />
+
+  <section class="section section--ivory" aria-labelledby="approach-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__num">03</span> Approach</p>
+          <h2 id="approach-title">How We Work</h2>
+        </div>
+        <p>
+          Consultation proceeds in stages so that you understand your legal position before any
+          decision is made.
+        </p>
+      </div>
+
+      <div class="approach">
+        <div data-reveal>
+          <span class="approach__num">01</span>
+          <h3>Listen</h3>
+          <p>
+            A session begins by understanding your circumstances, the sequence of events and the
+            matters that concern you most.
+          </p>
+        </div>
+        <div data-reveal>
+          <span class="approach__num">02</span>
+          <h3>Examine</h3>
+          <p>
+            The facts, documents and related information are examined to identify the points that
+            require attention.
+          </p>
+        </div>
+        <div data-reveal>
+          <span class="approach__num">03</span>
+          <h3>Document</h3>
+          <p>
+            The legal view is set out in writing so that you have a clear reference after the session.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="practice-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__num">04</span> Areas of Practice</p>
+          <h2 id="practice-title">Main Areas of Practice</h2>
+        </div>
+        <p>
+          The categories below cover matters commonly referred through consultation. Each category is
+          explained on the legal services page.
+        </p>
+      </div>
+
+      <div class="practice-list">
+        {
+          SERVICES.map((s) => (
+            <a href={`${pathFor(lang, 'services')}#${s.id}`}>
+              <span>{s.title[lang]}</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory" aria-labelledby="estate-teaser-title">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__num">05</span> Estate Planning</p>
+          <h2 id="estate-teaser-title" style="max-width:18ch;margin-bottom:1.5rem">
+            Islamic Estate Planning for Your Family’s Future
+          </h2>
+          <p class="lede" style="margin-bottom:1.25rem">
+            A well-organised estate plan helps a family understand its rights, responsibilities and the
+            inheritance process with greater clarity.
+          </p>
+          <p style="color:var(--muted);max-width:58ch">
+            The firm provides a consultation space to discuss matters relating to faraid, hibah, wasiat
+            and matrimonial property. The discussion is general in nature and depends on the facts and
+            documents of each case.
+          </p>
+          <div style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center">
+            <a class="btn btn--primary" href={pathFor(lang, 'estate')}>
+              Understanding Estate Planning
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="link-arrow" href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer">
+              Book a Consultation <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <aside>
+          <ul class="practice-list" style="grid-template-columns:1fr">
+            {
+              ESTATE_TOPICS.slice(0, 4).map((t) => (
+                <li>
+                  <a href={`${pathFor(lang, 'estate')}#${t.id}`}>
+                    <span>{t.title[lang]}</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <CoverageSection lang={lang} />
+
+  <CtaBand
+    lang={lang}
+    titleHtml={'Get to Know the Firm Through a <em class="serif-i">Consultation</em>.'}
+    sub="Kenali Firma Kami Melalui Konsultasi."
+    body="Begin by submitting your basic information through the official consultation form. The firm will contact you once the request is received."
+    secondary="services"
+  />
+</BaseLayout>

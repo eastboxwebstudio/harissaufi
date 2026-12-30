@@ -1,0 +1,105 @@
+---
+import { CONTACT, SITE, pathFor, type Lang } from '../config';
+import { t } from '../i18n/ui';
+import { DISCLAIMER } from '../data/content';
+import { SERVICES } from '../data/services';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const c = t(lang);
+const year = new Date().getFullYear();
+
+const practiceLinks = SERVICES.slice(0, 5).map((s) => ({
+  label: s.title[lang],
+  href: `${pathFor(lang, 'services')}#${s.id}`,
+}));
+
+const navLinks = [
+  { label: c.nav.about, href: pathFor(lang, 'about') },
+  { label: c.nav.services, href: pathFor(lang, 'services') },
+  { label: c.nav.estate, href: pathFor(lang, 'estate') },
+  { label: c.nav.consultation, href: pathFor(lang, 'consultation') },
+  { label: c.nav.contact, href: pathFor(lang, 'contact') },
+  { label: c.footer.privacy, href: pathFor(lang, 'privacy') },
+];
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="footer__lockup" href={pathFor(lang, 'home')} aria-label={`${SITE.name} — ${c.nav.home}`}>
+          <img
+            src="/images/brand/mark-ivory.png"
+            alt=""
+            width="256"
+          height="199"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="footer__lockup-text">
+            <span class="footer__lockup-name">Haris Saufi</span>
+            <span class="footer__lockup-sub">&amp; Partners</span>
+          </span>
+        </a>
+        <p class="footer__blurb">{c.footer.blurb}</p>
+      </div>
+
+      <div>
+        <p class="footer__title">{c.footer.navTitle}</p>
+        <ul>
+          {navLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__title">{c.footer.servicesTitle}</p>
+        <ul>
+          {practiceLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__title">{c.footer.contactTitle}</p>
+        <ul class="footer__contact">
+          <li>
+            <span class="label">{c.common.address}</span>
+            <a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer">
+              {CONTACT.addressLines.join(', ')}
+            </a>
+          </li>
+          <li>
+            <span class="label">{c.common.telephone}</span>
+            {CONTACT.phones.map((p, i) => (
+              <>
+                {i > 0 && <br />}
+                <a href={`tel:${p.tel}`}>{p.display}</a>
+              </>
+            ))}
+          </li>
+          <li>
+            <span class="label">{c.common.email}</span>
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          </li>
+          <li>
+            <span class="label">{c.footer.hoursTitle}</span>
+            <span class="footer__hours">
+              <strong>{CONTACT.hours[0].day[lang]}:</strong> {CONTACT.hours[0].time}<br />
+              {CONTACT.hoursNote[lang]}
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer__disclaimer">{DISCLAIMER[lang]}</p>
+
+    <div class="footer__bottom">
+      <span>© {year} {SITE.name}. {c.footer.rights}</span>
+      <div class="footer__bottom-links">
+        <span>{c.footer.credit}</span>
+        <a href={pathFor(lang, 'privacy')}>{c.footer.privacy}</a>
+      </div>
+    </div>
+  </div>
+</footer>

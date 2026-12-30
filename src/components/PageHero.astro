@@ -1,0 +1,29 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import type { Lang } from '../config';
+
+type Crumb = { label: string; href?: string };
+type Props = {
+  lang: Lang;
+  eyebrow?: string;
+  titleHtml: string;
+  lede: string;
+  crumbs: Crumb[];
+  dark?: boolean;
+};
+
+const { eyebrow, titleHtml, lede, crumbs, dark = false } = Astro.props;
+---
+
+<section class:list={['page-hero', dark && 'page-hero--dark']}>
+  <div class="container">
+    <Breadcrumbs lang={Astro.props.lang} items={crumbs} />
+    <div class="page-hero__grid">
+      <div>
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h1 set:html={titleHtml} />
+      </div>
+      <p class="page-hero__lede">{lede}</p>
+    </div>
+  </div>
+</section>

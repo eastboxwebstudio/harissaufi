@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { CONTACT, pathFor } from '../config';
+import { breadcrumbSchema, webPageSchema } from '../lib/schema';
+import { DISCLAIMER } from '../data/content';
+
+const lang = 'ms' as const;
+const title = 'Notis Privasi | Haris Saufi & Partners';
+const description =
+  'Notis privasi Haris Saufi & Partners: maklumat yang dikumpul melalui borang konsultasi Google Forms, tujuan pengumpulan dan cara menghubungi firma.';
+
+const path = pathFor(lang, 'privacy');
+const schemas = [
+  webPageSchema({ lang, path, name: title, description }),
+  breadcrumbSchema([
+    { name: 'Laman Utama', path: pathFor(lang, 'home') },
+    { name: 'Notis Privasi', path },
+  ]),
+];
+---
+
+<BaseLayout lang={lang} route="privacy" title={title} description={description} schemas={schemas} noindex={false}>
+  <PageHero
+    lang={lang}
+    eyebrow="Maklumat"
+    titleHtml={'Notis <em class="serif-i">Privasi</em>'}
+    lede="Bagaimana maklumat peribadi dikumpul dan digunakan apabila anda menghantar permohonan konsultasi."
+    crumbs={[
+      { label: 'Laman Utama', href: pathFor(lang, 'home') },
+      { label: 'Notis Privasi' },
+    ]}
+  />
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="notice" style="max-width:78ch;margin-bottom:clamp(2rem,4vw,3rem)">
+        <strong>Draf untuk semakan firma.</strong> Notis ini disediakan sebagai draf berdasarkan
+        maklumat yang diberikan oleh firma. Kandungannya perlu disemak dan diluluskan oleh pihak firma
+        sebelum diterbitkan sebagai polisi rasmi.
+      </div>
+
+      <div class="prose">
+        <h2>1. Pengenalan</h2>
+        <p>
+          Notis ini menerangkan cara Haris Saufi &amp; Partners (“firma”) mengendalikan maklumat
+          peribadi yang diberikan melalui saluran konsultasi rasmi firma. Notis ini terpakai kepada
+          maklumat yang anda serahkan semasa memohon konsultasi dan semasa berurusan dengan firma
+          berkaitan permohonan tersebut.
+        </p>
+        <p>
+          Laman web ini sendiri tidak mengumpul maklumat peribadi melalui borang tersuai, pangkalan
+          data pelanggan atau sistem akaun.
+        </p>
+
+        <h2>2. Maklumat yang dikumpul</h2>
+        <p>
+          Maklumat peribadi dikumpul melalui borang konsultasi rasmi yang dihoskan pada Google Forms.
+          Borang tersebut meminta kategori maklumat berikut:
+        </p>
+        <ul>
+          <li>Cara anda mengetahui tentang firma.</li>
+          <li>Ketersediaan waktu konsultasi pilihan.</li>
+          <li>Isu guaman utama dan isu guaman berkaitan.</li>
+          <li>Nama penuh.</li>
+          <li>Nombor kad pengenalan.</li>
+          <li>Alamat kediaman.</li>
+          <li>Nombor telefon dan alamat e-mel.</li>
+          <li>Komen tambahan yang anda pilih untuk diberikan.</li>
+        </ul>
+
+        <h2>3. Tujuan pengumpulan</h2>
+        <p>Maklumat tersebut digunakan untuk tujuan berikut:</p>
+        <ul>
+          <li>Menilai permohonan konsultasi dan memahami isu yang dikemukakan.</li>
+          <li>Menghubungi anda berkaitan permohonan, fi konsultasi dan pengaturan sesi.</li>
+          <li>Menyediakan pandangan undang-undang secara dokumentasi selepas sesi dijalankan.</li>
+          <li>Menyimpan rekod urusan yang berkaitan dengan permohonan anda.</li>
+        </ul>
+
+        <h2>4. Borang luaran: Google Forms</h2>
+        <p>
+          Borang konsultasi dihoskan pada platform Google Forms. Apabila anda membuka dan menghantar
+          borang tersebut, anda berurusan dengan platform luar yang tertakluk kepada terma dan notis
+          privasi Google. Pautan ke borang dibuka dalam tab baharu supaya anda mengetahui bahawa anda
+          sedang meninggalkan laman web firma.
+        </p>
+        <p>
+          Respons yang dihantar melalui borang diterima oleh pihak firma untuk tujuan yang dinyatakan
+          di atas. Laman web firma tidak menyimpan salinan respons tersebut.
+        </p>
+
+        <h2>5. Penyimpanan dan keselamatan</h2>
+        <p>
+          Pihak firma menyimpan maklumat yang diterima untuk tempoh yang diperlukan bagi urusan
+          konsultasi dan rekod profesional yang berkaitan. Langkah pengendalian yang munasabah
+          diambil untuk melindungi maklumat tersebut.
+        </p>
+        <p>
+          Notis ini tidak menyatakan sebarang pensijilan, piawaian keselamatan tertentu atau jaminan
+          mutlak terhadap akses tanpa kebenaran. Sila elakkan menghantar butiran kes yang sensitif
+          melalui e-mel atau mesej umum, dan bawa dokumen berkaitan semasa sesi konsultasi.
+        </p>
+
+        <h2>6. Perkongsian maklumat</h2>
+        <p>
+          Maklumat peribadi tidak dijual. Maklumat hanya boleh didedahkan apabila diperlukan untuk
+          urusan yang anda minta, apabila dikehendaki oleh undang-undang atau peraturan profesional,
+          atau dengan kebenaran anda.
+        </p>
+
+        <h2>7. Hak anda</h2>
+        <p>
+          Anda boleh meminta maklumat mengenai data peribadi yang dipegang oleh firma berkaitan
+          permohonan anda, serta meminta pembetulan jika maklumat tersebut tidak tepat. Permintaan
+          boleh dikemukakan melalui maklumat perhubungan di bawah.
+        </p>
+
+        <h2>8. Laman web dan analitik</h2>
+        <p>
+          Laman web ini dibina sebagai laman statik. Ia tidak menyediakan borang tersuai, tidak
+          menyimpan maklumat pelanggan dalam pangkalan data dan tidak meminta nombor kad pengenalan
+          atau alamat melalui mana-mana elemen laman. Sebarang analitik yang digunakan, jika ada,
+          hanya melibatkan data penggunaan agregat dan bukan butiran kes guaman.
+        </p>
+
+        <h2>9. Pindaan</h2>
+        <p>
+          Notis ini boleh dikemas kini dari semasa ke semasa. Versi terkini akan dipaparkan di halaman
+          ini.
+        </p>
+
+        <h2>10. Hubungi kami</h2>
+        <p>
+          Pertanyaan mengenai notis ini atau maklumat peribadi anda boleh dikemukakan kepada:
+        </p>
+        <ul>
+          <li>E-mel: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+          <li>Telefon: {CONTACT.phones.map((p) => p.display).join(' / ')}</li>
+          <li>Alamat: {CONTACT.addressLines.join(', ')}</li>
+        </ul>
+
+        <h2>Penafian</h2>
+        <div class="notice">
+          {DISCLAIMER[lang]}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

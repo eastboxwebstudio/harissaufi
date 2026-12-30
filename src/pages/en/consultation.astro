@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { CONTACT, pathFor, whatsappHref } from '../../config';
+import { breadcrumbSchema, webPageSchema } from '../../lib/schema';
+import { PROCESS_STEPS } from '../../data/content';
+import { t } from '../../i18n/ui';
+
+const lang = 'en' as const;
+const c = t(lang);
+const title = 'Consultation | Official Form | Haris Saufi & Partners';
+const description =
+  'Begin a Syariah legal consultation through the official Haris Saufi & Partners form. Understand the process, the information required and how sessions are arranged.';
+
+const path = pathFor(lang, 'consultation');
+const schemas = [
+  webPageSchema({ lang, path, name: title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: pathFor(lang, 'home') },
+    { name: 'Consultation', path },
+  ]),
+];
+
+const extra: Record<string, string> = {
+  '01': 'The form asks for basic information such as your full name, identity card number, residential address, telephone number and email address.',
+  '02': 'The form also asks for the main legal issue and any related matters that require attention.',
+  '03': 'Consultation fee information is set out within the application process. The firm does not list fee amounts on this website.',
+  '04': 'The firm will contact you using the contact details provided in the form.',
+};
+
+const fields = [
+  'How you learned about the firm',
+  'Preferred consultation availability',
+  'Main legal issue',
+  'Related legal issues',
+  'Full name',
+  'Identity card number',
+  'Residential address',
+  'Telephone number',
+  'Email address',
+  'Additional comments',
+];
+---
+
+<BaseLayout lang={lang} route="consultation" title={title} description={description} schemas={schemas}>
+  <PageHero
+    lang={lang}
+    eyebrow="Consultation"
+    titleHtml={'Syariah Legal <em class="serif-i">Consultation</em>'}
+    lede="All consultation requests are processed through the firm’s official form. No personal information is collected through this website."
+    crumbs={[
+      { label: 'Home', href: pathFor(lang, 'home') },
+      { label: 'Consultation' },
+    ]}
+  />
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__num">01</span> Before You Begin</p>
+          <h2 style="max-width:20ch;margin-bottom:1.5rem">A Space to Understand Your Legal Position</h2>
+          <p style="color:var(--muted);max-width:58ch">
+            A consultation is an initial discussion. Its purpose is to understand your circumstances,
+            examine the relevant information and explain the legal options available.
+          </p>
+          <p style="color:var(--muted);max-width:58ch;margin-top:1rem">
+            A session is not a substitute for legal advice on a specific case. Any view expressed is
+            subject to the facts, documents and circumstances of the case and to consultation with the
+            firm.
+          </p>
+          <div style="margin-top:2rem">
+            <p class="eyebrow" style="margin-bottom:1rem">Prefer to speak first?</p>
+            <div style="display:flex;flex-wrap:wrap;gap:1rem">
+              <a class="btn btn--ghost" href={`tel:${CONTACT.phones[0].tel}`}>{CONTACT.phones[0].display}</a>
+              <a class="btn btn--ghost" href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="form-card">
+            <p class="form-card__label">Official Form</p>
+            <h3>{c.form.title}</h3>
+            <p>{c.form.description}</p>
+            <ul class="form-card__meta">
+              <li><span>Medium</span> Google Forms</li>
+              <li><span>Language</span> Bahasa Melayu</li>
+              <li><span>Follow-up</span> By telephone or email</li>
+            </ul>
+            <a class="btn btn--gold btn--block" href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer">
+              Open the Consultation Form
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+            <p class="form-card__notice">{c.form.notice}</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__num">02</span> Process</p>
+          <h2 id="steps-title">Four Steps to a Consultation</h2>
+        </div>
+        <p>
+          The process is arranged so that each request can be assessed with sufficient information
+          before a session is scheduled.
+        </p>
+      </div>
+
+      <ol class="consult-steps">
+        {
+          PROCESS_STEPS.map((step) => (
+            <li>
+              <span class="num" aria-hidden="true">{step.num}</span>
+              <div>
+                <h3>{step.title[lang]}</h3>
+                <p>{step.body[lang]}</p>
+                <p style="margin-top:.5rem;font-size:.82rem;color:var(--muted)">{extra[step.num]}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--ivory" aria-labelledby="fields-title">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__num">03</span> Form Details</p>
+          <h2 id="fields-title" style="max-width:18ch;margin-bottom:1.25rem">Information Requested</h2>
+          <p style="color:var(--muted);max-width:56ch;margin-bottom:2rem">
+            The official form requests the following categories of information. Please ensure the
+            details provided are accurate so that the firm can assess your request.
+          </p>
+          <ul class="form-fields">
+            {fields.map((f) => <li>{f}</li>)}
+          </ul>
+        </div>
+
+        <aside>
+          <div class="notice">
+            <strong>Privacy notice.</strong> {c.form.notice}
+          </div>
+          <p style="margin-top:1.5rem;font-size:.82rem;color:var(--muted)">
+            Further detail on the collection and use of information is available in the
+            <a href={pathFor(lang, 'privacy')} style="color:var(--navy)">privacy notice</a>.
+          </p>
+          <p style="margin-top:1.5rem;font-size:.82rem;color:var(--muted)">
+            This website does not store any personal information, identity card numbers or legal case
+            details. No custom forms or client databases are provided here.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="consult-band">
+        <div class="consult-band__main">
+          <p class="eyebrow">Next Step</p>
+          <h2 id="final-cta">Start Your Consultation Request</h2>
+          <p class="consult-band__body">
+            The form opens in a new tab. Once the form is completed and the fee is settled, the firm will
+            contact you for further information and to arrange the consultation session.
+          </p>
+        </div>
+        <div class="consult-band__side">
+          <a class="btn btn--primary btn--block" href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer">
+            Open the Consultation Form
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--ghost btn--block" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+            WhatsApp {CONTACT.phones[0].display}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

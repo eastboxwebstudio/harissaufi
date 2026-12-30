@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProfileSection from '../../components/ProfileSection.astro';
+import ServicesIndex from '../../components/ServicesIndex.astro';
+import EstateHighlight from '../../components/EstateHighlight.astro';
+import WhySection from '../../components/WhySection.astro';
+import CoverageSection from '../../components/CoverageSection.astro';
+import ProcessSection from '../../components/ProcessSection.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { CONTACT, pathFor } from '../../config';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const lang = 'en' as const;
+const title = 'Haris Saufi & Partners | Syarie Counsel in Perak, Malaysia';
+const description =
+  'Haris Saufi & Partners provides Syariah legal consultation on marriage, divorce, maintenance, custody, faraid, hibah and wasiat matters in Sungai Siput, Perak.';
+
+const schemas = [breadcrumbSchema([{ name: 'Home', path: pathFor('en', 'home') }])];
+---
+
+<BaseLayout lang={lang} route="home" title={title} description={description} schemas={schemas}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">Peguam Syarie · Sungai Siput, Perak</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="line">Guidance in Syariah Law.</span>
+          <span class="line"><em class="serif-i">Clarity</em> in Family Matters.</span>
+        </h1>
+        <p class="hero__lede">
+          Haris Saufi &amp; Partners provides legal consultation and legal opinions on matters
+          concerning Muslims, covering family issues, marriage, divorce and estate planning.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer">
+            Book a Consultation
+            <span class="btn__arrow" aria-hidden="true">→</span>
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+          <a class="link-arrow" href={pathFor(lang, 'about')}>
+            Get to Know the Firm <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero__media">
+        <img
+          src="/images/portrait/saufi-nasir-760.webp"
+          srcset="/images/portrait/saufi-nasir-560.webp 560w, /images/portrait/saufi-nasir-760.webp 760w, /images/portrait/saufi-nasir-1100.webp 1100w"
+          sizes="(max-width: 1024px) 100vw, 48vw"
+          alt="Saufi Nasir, Peguam Syarie at Haris Saufi & Partners, reviewing documents at counsel’s table"
+          width="760"
+          height="950"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <figcaption class="hero__caption">
+          <span class="hero__caption-name">Saufi Nasir</span>
+          <span class="hero__caption-role">Peguam Syarie</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="container">
+      <dl class="hero__meta">
+        <div>
+          <dt>Office</dt>
+          <dd>A-4, Arked MARA, Jalan Besar, 31100 Sungai Siput Utara, Perak</dd>
+        </div>
+        <div>
+          <dt>Operating Hours</dt>
+          <dd>Friday: 9:00 am – 6:00 pm<br />Other days: contact us for appointments</dd>
+        </div>
+        <div>
+          <dt>Consultation</dt>
+          <dd>Through the official Google Form</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--ivory" aria-labelledby="intro-title">
+    <div class="container">
+      <div class="intro">
+        <div class="intro__aside" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">01</span> Introduction</p>
+          <img
+            src="/images/brand/mark-navy.png"
+            alt=""
+            width="256"
+          height="199"
+            style="width:86px;height:auto;opacity:.22;margin-top:.5rem"
+            loading="lazy"
+            aria-hidden="true"
+          />
+          <p style="margin-top:1.5rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">
+            Sungai Siput Utara<br />Perak, Malaysia
+          </p>
+        </div>
+
+        <div class="intro__body" data-reveal>
+          <h2 id="intro-title">Professional Syariah Legal Guidance</h2>
+          <div class="intro__text">
+            <p>
+              Every family and legal matter carries its own circumstances and requirements. Haris
+              Saufi &amp; Partners provides a consultation space to help individuals understand the
+              issue they face through legal consultation and documented legal opinions.
+            </p>
+            <p>
+              Our approach begins with listening. A consultation gives you room to set out your
+              circumstances, while the relevant facts and documents are examined before any legal view
+              is put forward.
+            </p>
+          </div>
+          <div class="intro__actions">
+            <a class="btn btn--ghost" href={pathFor(lang, 'services')}>
+              Explore Our Services
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ProfileSection lang={lang} image="wide" />
+
+  <section class="section section--ivory" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__num">03</span> Areas of Practice</p>
+          <h2 id="services-title">Areas of Legal Practice</h2>
+        </div>
+        <p>
+          The categories of Syariah legal service that may be referred to in a consultation. Each
+          category is explained further on the legal services page.
+        </p>
+      </div>
+      <ServicesIndex lang={lang} />
+    </div>
+  </section>
+
+  <EstateHighlight lang={lang} />
+  <WhySection lang={lang} />
+  <CoverageSection lang={lang} />
+  <ProcessSection lang={lang} />
+
+  <CtaBand
+    lang={lang}
+    titleHtml={'Every Family Deserves <em class="serif-i">Clear Legal</em> Guidance.'}
+    sub="Setiap Keluarga Berhak Mendapatkan Panduan Undang-Undang Yang Jelas."
+    body="Contact Haris Saufi & Partners for further information on Syariah legal consultation and Islamic estate planning."
+    secondary="contact"
+  />
+</BaseLayout>

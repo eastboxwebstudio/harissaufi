@@ -1,0 +1,40 @@
+---
+import { CONTACT, type Lang } from '../config';
+import { t } from '../i18n/ui';
+
+type Props = { lang: Lang; titleHtml?: string; body?: string; id?: string };
+const { lang, titleHtml, body, id } = Astro.props;
+const c = t(lang);
+
+const heading =
+  titleHtml ??
+  (lang === 'ms'
+    ? 'Bincangkan isu anda melalui <em class="serif-i">konsultasi</em> rasmi.'
+    : 'Discuss your matter through an <em class="serif-i">official</em> consultation.');
+
+const text =
+  body ??
+  (lang === 'ms'
+    ? 'Sesi konsultasi membantu anda memahami kedudukan undang-undang berdasarkan fakta dan dokumen yang anda bawa.'
+    : 'A consultation helps you understand your legal position based on the facts and documents you bring.');
+---
+
+<section class="section section--tight" aria-labelledby={id ?? 'consult-cta-title'}>
+  <div class="container">
+    <div class="consult-band">
+      <div class="consult-band__main">
+        <p class="eyebrow">{lang === 'ms' ? 'Konsultasi' : 'Consultation'}</p>
+        <h2 id={id ?? 'consult-cta-title'} set:html={heading} />
+        <p class="consult-band__body">{text}</p>
+      </div>
+      <div class="consult-band__side">
+        <a class="btn btn--primary btn--block" href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer">
+          {c.cta.bookLong}
+          <span class="btn__arrow" aria-hidden="true">→</span>
+          <span class="visually-hidden">{c.common.newTab}</span>
+        </a>
+        <p class="consult-band__notice">{c.form.notice}</p>
+      </div>
+    </div>
+  </div>
+</section>

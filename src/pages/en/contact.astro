@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ConsultCta from '../../components/ConsultCta.astro';
+import { CONTACT, pathFor, whatsappHref } from '../../config';
+import { breadcrumbSchema, webPageSchema } from '../../lib/schema';
+
+const lang = 'en' as const;
+const title = 'Contact Us | Haris Saufi & Partners, Sungai Siput Perak';
+const description =
+  'Contact Haris Saufi & Partners at A-4, Arked MARA, Jalan Besar, 31100 Sungai Siput Utara, Perak. Telephone 019-324 1403 or WhatsApp.';
+
+const path = pathFor(lang, 'contact');
+const schemas = [
+  webPageSchema({ lang, path, name: title, description }),
+  breadcrumbSchema([
+    { name: 'Home', path: pathFor(lang, 'home') },
+    { name: 'Contact', path },
+  ]),
+];
+---
+
+<BaseLayout lang={lang} route="contact" title={title} description={description} schemas={schemas}>
+  <PageHero
+    lang={lang}
+    dark={true}
+    eyebrow="Contact"
+    titleHtml={'Contact <em class="serif-i">Haris Saufi</em> &amp; Partners'}
+    lede="Our office is located in Sungai Siput Utara, Perak. Please contact us in advance to confirm an appointment."
+    crumbs={[
+      { label: 'Home', href: pathFor(lang, 'home') },
+      { label: 'Contact' },
+    ]}
+  />
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__num">01</span> Contact Details</p>
+          <h2 style="max-width:16ch;margin-bottom:2rem">Office Information</h2>
+
+          <dl class="contact-list">
+            <div class="contact-row">
+              <dt>Address</dt>
+              <dd>
+                {CONTACT.addressLines.map((l, i) => (<>{i > 0 && <br />}{l}</>))}
+                <span class="sub">
+                  <a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+                </span>
+              </dd>
+            </div>
+
+            <div class="contact-row">
+              <dt>Telephone</dt>
+              <dd>
+                {CONTACT.phones.map((p, i) => (
+                  <>
+                    {i > 0 && <br />}
+                    <a href={`tel:${p.tel}`}>{p.display}</a>
+                  </>
+                ))}
+                <span class="sub">Calls may be made during operating hours.</span>
+              </dd>
+            </div>
+
+            <div class="contact-row">
+              <dt>Email</dt>
+              <dd>
+                <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                <span class="sub">For general enquiries. Please avoid sending sensitive case details by email.</span>
+              </dd>
+            </div>
+
+            <div class="contact-row">
+              <dt>WhatsApp</dt>
+              <dd>
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer">{CONTACT.phones[0].display}</a>
+                <span class="sub">Brief enquiries about consultation and appointments.</span>
+              </dd>
+            </div>
+
+            <div class="contact-row">
+              <dt>Operating Hours</dt>
+              <dd>
+                Friday: 09:00 – 18:00
+                <span class="sub">{CONTACT.hoursNote[lang]}</span>
+              </dd>
+            </div>
+
+            <div class="contact-row">
+              <dt>Consultation</dt>
+              <dd>
+                <a href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer">Official consultation form</a>
+                <span class="sub">All consultation requests are processed through this form.</span>
+              </dd>
+            </div>
+          </dl>
+
+          <div style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:.85rem">
+            <a class="btn btn--primary" href={`tel:${CONTACT.phones[0].tel}`}>Call {CONTACT.phones[0].display}</a>
+            <a class="btn btn--ghost" href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn--ghost" href={`mailto:${CONTACT.email}`}>Email</a>
+          </div>
+        </div>
+
+        <aside>
+          <div class="map-panel">
+            <div class="map-panel__grid" aria-hidden="true"></div>
+            <div class="map-panel__pin" aria-hidden="true"></div>
+            <div class="map-panel__body">
+              <p class="map-panel__label">Office Location</p>
+              <address>
+                A-4, Arked MARA,<br />
+                Jalan Besar,<br />
+                31100 Sungai Siput Utara,<br />
+                Perak, Malaysia.
+              </address>
+            </div>
+            <div class="map-panel__actions">
+              <a class="btn btn--gold" href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer">
+                Get Directions
+                <span class="btn__arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn--light" href={pathFor(lang, 'consultation')}>Consultation Details</a>
+            </div>
+          </div>
+
+          <p style="margin-top:1.25rem;font-size:.78rem;line-height:1.7;color:var(--muted)">
+            The firm’s office is located in Sungai Siput Utara, Perak. No other branches are listed on
+            this website. Please contact the firm to confirm the address before visiting.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="visit-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__num">02</span> Before Visiting</p>
+          <h2 id="visit-title">Arranging an Appointment</h2>
+        </div>
+        <p>
+          Visitors without an appointment may not be able to be attended to. Please contact the firm in
+          advance to confirm availability.
+        </p>
+      </div>
+
+      <div class="approach">
+        <div>
+          <span class="approach__num">01</span>
+          <h3>Contact First</h3>
+          <p>Call or message on WhatsApp to check availability on the day in question.</p>
+        </div>
+        <div>
+          <span class="approach__num">02</span>
+          <h3>Submit Basic Information</h3>
+          <p>For consultation matters, complete the official form so the request can be assessed in advance.</p>
+        </div>
+        <div>
+          <span class="approach__num">03</span>
+          <h3>Bring Relevant Documents</h3>
+          <p>Prepare the documents relating to your matter to be discussed during the session.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ConsultCta lang={lang} id="contact-cta" />
+</BaseLayout>

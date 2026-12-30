@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { CONTACT, pathFor, whatsappHref } from '../config';
+import { breadcrumbSchema, webPageSchema } from '../lib/schema';
+import { PROCESS_STEPS } from '../data/content';
+import { t } from '../i18n/ui';
+
+const lang = 'ms' as const;
+const c = t(lang);
+const title = 'Konsultasi Guaman Syarie | Borang Rasmi Haris Saufi & Partners';
+const description =
+  'Mulakan konsultasi guaman Syarie melalui borang rasmi Haris Saufi & Partners. Ketahui proses, maklumat yang diperlukan dan pengaturan sesi konsultasi.';
+
+const path = pathFor(lang, 'consultation');
+const schemas = [
+  webPageSchema({ lang, path, name: title, description }),
+  breadcrumbSchema([
+    { name: 'Laman Utama', path: pathFor(lang, 'home') },
+    { name: 'Konsultasi', path },
+  ]),
+];
+
+const extra: Record<string, string> = {
+  '01': 'Borang meminta maklumat asas seperti nama penuh, nombor kad pengenalan, alamat kediaman, nombor telefon dan alamat e-mel.',
+  '02': 'Borang turut menanyakan isu guaman utama serta perkara berkaitan yang memerlukan perhatian.',
+  '03': 'Maklumat bayaran fi konsultasi dinyatakan dalam proses permohonan. Firma tidak menyenaraikan jumlah fi di laman web ini.',
+  '04': 'Pihak firma akan menghubungi anda melalui maklumat hubungan yang diberikan dalam borang.',
+};
+
+const fields = [
+  'Cara anda mengetahui tentang firma',
+  'Ketersediaan waktu konsultasi pilihan',
+  'Isu guaman utama',
+  'Isu guaman berkaitan',
+  'Nama penuh',
+  'Nombor kad pengenalan',
+  'Alamat kediaman',
+  'Nombor telefon',
+  'Alamat e-mel',
+  'Komen tambahan',
+];
+---
+
+<BaseLayout lang={lang} route="consultation" title={title} description={description} schemas={schemas}>
+  <PageHero
+    lang={lang}
+    eyebrow="Konsultasi"
+    titleHtml={'Konsultasi Nasihat <em class="serif-i">Guaman Syarie</em>'}
+    lede="Semua permohonan konsultasi diproses melalui borang rasmi firma. Tiada maklumat peribadi dikumpul melalui laman web ini."
+    crumbs={[
+      { label: 'Laman Utama', href: pathFor(lang, 'home') },
+      { label: 'Konsultasi' },
+    ]}
+  />
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__num">01</span> Sebelum Memulakan</p>
+          <h2 style="max-width:20ch;margin-bottom:1.5rem">Ruang Untuk Memahami Kedudukan Undang-Undang</h2>
+          <p style="color:var(--muted);max-width:58ch">
+            Konsultasi ialah sesi perbincangan awal. Tujuannya ialah memahami keadaan yang anda hadapi,
+            meneliti maklumat yang berkaitan dan menerangkan pilihan undang-undang yang tersedia.
+          </p>
+          <p style="color:var(--muted);max-width:58ch;margin-top:1rem">
+            Sesi ini bukan pengganti nasihat guaman bagi kes tertentu. Sebarang pandangan yang
+            dikemukakan adalah tertakluk kepada fakta, dokumen dan keadaan kes serta konsultasi bersama
+            pihak firma.
+          </p>
+          <div style="margin-top:2rem">
+            <p class="eyebrow" style="margin-bottom:1rem">Perlu berbincang dahulu?</p>
+            <div style="display:flex;flex-wrap:wrap;gap:1rem">
+              <a class="btn btn--ghost" href={`tel:${CONTACT.phones[0].tel}`}>
+                {CONTACT.phones[0].display}
+              </a>
+              <a class="btn btn--ghost" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+                WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="form-card">
+            <p class="form-card__label">Borang Rasmi</p>
+            <h3>{c.form.title}</h3>
+            <p>{c.form.description}</p>
+            <ul class="form-card__meta">
+              <li><span>Medium</span> Google Forms</li>
+              <li><span>Bahasa</span> Bahasa Melayu</li>
+              <li><span>Susulan</span> Melalui telefon atau e-mel</li>
+            </ul>
+            <a class="btn btn--gold btn--block" href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer">
+              Buka Borang Konsultasi
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+            <p class="form-card__notice">{c.form.notice}</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__num">02</span> Proses</p>
+          <h2 id="steps-title">Empat Langkah Konsultasi</h2>
+        </div>
+        <p>
+          Proses ini disusun supaya setiap permohonan dapat dinilai dengan maklumat yang mencukupi
+          sebelum sesi diatur.
+        </p>
+      </div>
+
+      <ol class="consult-steps">
+        {
+          PROCESS_STEPS.map((step) => (
+            <li>
+              <span class="num" aria-hidden="true">{step.num}</span>
+              <div>
+                <h3>{step.title[lang]}</h3>
+                <p>{step.body[lang]}</p>
+                <p style="margin-top:.5rem;font-size:.82rem;color:var(--muted)">{extra[step.num]}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--ivory" aria-labelledby="fields-title">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__num">03</span> Maklumat Borang</p>
+          <h2 id="fields-title" style="max-width:18ch;margin-bottom:1.25rem">Maklumat Yang Diminta</h2>
+          <p style="color:var(--muted);max-width:56ch;margin-bottom:2rem">
+            Borang rasmi meminta kategori maklumat berikut. Sila pastikan maklumat yang diberikan tepat
+            supaya pihak firma dapat menilai permohonan anda.
+          </p>
+          <ul class="form-fields">
+            {fields.map((f) => <li>{f}</li>)}
+          </ul>
+        </div>
+
+        <aside>
+          <div class="notice">
+            <strong>Notis privasi.</strong> {c.form.notice}
+          </div>
+          <p style="margin-top:1.5rem;font-size:.82rem;color:var(--muted)">
+            Butiran lanjut mengenai pengumpulan dan penggunaan maklumat tersedia di
+            <a href={pathFor(lang, 'privacy')} style="color:var(--navy)">halaman notis privasi</a>.
+          </p>
+          <p style="margin-top:1.5rem;font-size:.82rem;color:var(--muted)">
+            Laman web ini tidak menyimpan sebarang maklumat peribadi, nombor kad pengenalan atau butiran
+            kes guaman. Tiada borang tersuai atau pangkalan data pelanggan disediakan di sini.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="consult-band">
+        <div class="consult-band__main">
+          <p class="eyebrow">Langkah Seterusnya</p>
+          <h2 id="final-cta">Mulakan Permohonan Konsultasi Anda</h2>
+          <p class="consult-band__body">
+            Borang dibuka dalam tab baharu. Selepas borang dilengkapkan dan fi dijelaskan, pihak firma
+            akan menghubungi anda untuk maklumat lanjut serta penetapan sesi konsultasi.
+          </p>
+        </div>
+        <div class="consult-band__side">
+          <a class="btn btn--primary btn--block" href={CONTACT.formUrl} target="_blank" rel="noopener noreferrer">
+            Buka Borang Konsultasi
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--ghost btn--block" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+            WhatsApp {CONTACT.phones[0].display}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

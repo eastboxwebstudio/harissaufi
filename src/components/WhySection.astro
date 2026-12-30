@@ -1,0 +1,45 @@
+---
+import type { Lang } from '../config';
+import { WHY_POINTS } from '../data/content';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+---
+
+<section class="section section--ivory" aria-labelledby="why-title">
+  <div class="container">
+    <div class="why">
+      <div class="why__aside">
+        <p class="eyebrow">
+          <span class="eyebrow__num">05</span>
+          {lang === 'ms' ? 'Pendekatan Kami' : 'Our Approach'}
+        </p>
+        <h2 id="why-title">
+          {lang === 'ms' ? <>Mengapa Berbincang <em class="serif-i">Dengan Kami?</em></> : <>Why Consult <em class="serif-i">With Us?</em></>}
+        </h2>
+        <p>
+          {
+            lang === 'ms'
+              ? 'Kami percaya bahawa kefahaman yang jelas tentang kedudukan undang-undang membantu anda membuat keputusan dengan lebih tenang.'
+              : 'We believe a clear understanding of your legal position helps you make decisions with greater confidence.'
+          }
+        </p>
+        <img class="why__mark" src="/images/brand/mark-navy.png" alt="" width="256" height="199" loading="lazy" aria-hidden="true" />
+      </div>
+
+      <ul class="why-list">
+        {
+          WHY_POINTS.map((point) => (
+            <li class="why-item" data-reveal>
+              <span class="why-item__num" aria-hidden="true">{point.num}</span>
+              <div>
+                <h3>{point.title[lang]}</h3>
+                <p>{point.body[lang]}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
